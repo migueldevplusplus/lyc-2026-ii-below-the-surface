@@ -1,0 +1,107 @@
+// ============================================================================
+// AVIOR · Escenario Operativo B
+// Misión de entrega / respuesta en entorno variable
+// Extensión oficial del lenguaje: .avior
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Parámetros de la misión
+//    Destinos, umbrales y puntos alternativos quedan declarados explícitamente.
+// ----------------------------------------------------------------------------
+constante BATERIA_MINIMA     = 40%;
+constante BATERIA_RETORNO    = 22%;
+constante DESPEJE_MINIMO     = 2.0m;
+constante PROXIMIDAD_SEGURA  = 2.5m;
+constante INCLINACION_MAXIMA = 15°;
+constante ALTITUD_CRUCERO    = 12.0m;
+constante ALTITUD_OBJETIVO   = 8.0m;
+constante ALTITUD_ESPERA     = 10.0m;
+
+constante DESTINO_X          = 120;
+constante DESTINO_Y          = 80;
+constante SIGUIENTE_X        = 140;
+constante SIGUIENTE_Y        = 95;
+constante ESPERA_X           = 90;
+constante ESPERA_Y           = 60;
+
+// ----------------------------------------------------------------------------
+// 2. Evaluación de condiciones iniciales
+//    Antes de armar los motores se comprueban energía y despeje mínimo.
+// ----------------------------------------------------------------------------
+definir bateria_inicial = leer_bateria();
+definir despeje_inicial = distancia_obstaculo();
+
+si bateria_inicial >= BATERIA_MINIMA y despeje_inicial >= DESPEJE_MINIMO entonces
+
+    // ------------------------------------------------------------------------
+    // 2.1 Despegue autorizado y traslado al punto objetivo.
+    // ------------------------------------------------------------------------
+    armar_motores();
+    despegar(ALTITUD_CRUCERO);
+    registrar("B: despegue autorizado; en ruta al objetivo");
+    mover_a(DESTINO_X, DESTINO_Y, ALTITUD_OBJETIVO);
+    esperar(2s);
+
+    // ------------------------------------------------------------------------
+    // 2.2 Verificación de estabilidad y proximidad durante la aproximación.
+    //     Se repite hasta tres veces para distinguir una condición transitoria
+    //     de una condición adversa persistente.
+    // ------------------------------------------------------------------------
+    definir condicion_segura = falso;
+    definir intentos = 0;
+
+    mientras no condicion_segura y intentos < 3 hacer
+        intentos = intentos + 1;
+
+        si leer_altitud() >= ALTITUD_OBJETIVO - 1.0m y
+           leer_inclinacion() <= INCLINACION_MAXIMA y
+           distancia_obstaculo() > PROXIMIDAD_SEGURA y
+           leer_bateria() >= BATERIA_RETORNO entonces
+            condicion_segura = verdadero;
+        sino
+            registrar("B: condición no segura; reevaluando entorno");
+            esperar(2s);
+        fin_si
+    fin_mientras
+
+    // ------------------------------------------------------------------------
+    // 2.3 Decisión: entrega o plan alternativo.
+    // ------------------------------------------------------------------------
+    si condicion_segura entonces
+        // Objetivo alcanzable y lecturas válidas: se libera la carga.
+        liberar_carga();
+        registrar("B: carga liberada en el objetivo");
+
+        // Continuar al siguiente punto de control de la misión.
+        mover_a(SIGUIENTE_X, SIGUIENTE_Y, ALTITUD_OBJETIVO);
+        registrar("B: siguiente punto de control alcanzado");
+        aterrizar_seguro();
+    sino
+        // Condición adversa persistente: no se insiste con la entrega.
+        registrar("B: condición adversa persistente; plan alternativo");
+        mover_a(ESPERA_X, ESPERA_Y, ALTITUD_ESPERA);
+        esperar(3s);
+
+        // Si aún hay margen energético, RTL; si no, aterrizaje en zona segura.
+        si leer_bateria() >= BATERIA_RETORNO entonces
+            registrar("B: energía suficiente; retorno autónomo a base");
+            activar_retorno_base();
+        sino
+            registrar("B: energía insuficiente; aterrizaje en zona segura");
+            aterrizar_seguro();
+        fin_si
+    fin_si
+
+sino
+    // ------------------------------------------------------------------------
+    // 2.4 Despegue cancelado: nunca se arman motores sin condiciones mínimas.
+    // ------------------------------------------------------------------------
+    registrar("B: despegue cancelado por batería o despeje insuficiente");
+fin_si
+
+// ----------------------------------------------------------------------------
+// 3. Cierre seguro
+//    Todos los caminos convergen aquí con el dron en tierra; se desarma.
+// ----------------------------------------------------------------------------
+desarmar_motores();
+registrar("B: misión finalizada; motores desarmados");
