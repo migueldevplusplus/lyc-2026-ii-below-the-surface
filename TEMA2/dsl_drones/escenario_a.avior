@@ -1,0 +1,93 @@
+// ============================================================================
+// AVIOR · Escenario Operativo A
+// Evasión dinámica de obstáculos y gestión crítica de batería en ruta
+// Extensión oficial del lenguaje: .avior
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Política de seguridad de la misión
+//    Todos los umbrales críticos son constantes explícitas y auditables.
+// ----------------------------------------------------------------------------
+constante UMBRAL_OBSTACULO   = 3.5m;
+constante BATERIA_CRITICA    = 18%;
+constante BATERIA_ATERRIZAJE = 8%;
+constante ALTURA_EVASION     = 4.0m;
+constante DISTANCIA_EVASION  = 2.0m;
+constante PASO_AVANCE        = 1.0m;
+
+// ----------------------------------------------------------------------------
+// 2. Preparación y despegue
+//    El dron se arma y asciende a la altitud de patrulla.
+// ----------------------------------------------------------------------------
+armar_motores();
+despegar(5.0m);
+registrar("A: patrulla de inspección iniciada");
+
+// ----------------------------------------------------------------------------
+// 3. Ciclo principal de patrulla
+//    La misión se ejecuta mientras el estado lógico siga activo.
+// ----------------------------------------------------------------------------
+mientras mision_activa() hacer
+
+    // ------------------------------------------------------------------------
+    // 3.1 Prioridad absoluta: protección energética.
+    //     Si la batería cae por debajo del 18 %, se aborta la ruta ordinaria.
+    // ------------------------------------------------------------------------
+    si leer_bateria() < BATERIA_CRITICA entonces
+        registrar("A: batería crítica; se aborta la ruta ordinaria");
+
+        // Con menos del 8 % no se intenta RTL: aterrizaje controlado inmediato.
+        si leer_bateria() < BATERIA_ATERRIZAJE entonces
+            registrar("A: aterrizaje controlado inmediato por energía mínima");
+            aterrizar_seguro();
+        sino
+            // Con energía suficiente para planificar, se activa el RTL.
+            registrar("A: activando retorno autónomo a base (RTL)");
+            activar_retorno_base();
+        fin_si
+
+        // Se cierra el ciclo de misión de forma segura.
+        finalizar_mision();
+
+    // ------------------------------------------------------------------------
+    // 3.2 Detección de obstáculo dentro del umbral de seguridad.
+    //     Se suspende el avance directo y se ejecuta la evasión.
+    // ------------------------------------------------------------------------
+    sino_si distancia_obstaculo() < UMBRAL_OBSTACULO entonces
+        registrar("A: obstáculo dentro del umbral; maniobra de evasión");
+
+        // Ascenso compensatorio para recuperar margen vertical.
+        ascender(ALTURA_EVASION);
+
+        // Evasión lateral documentada: dirección y distancia explícitas.
+        evadir_obstaculo("derecha", DISTANCIA_EVASION);
+
+        // --------------------------------------------------------------------
+        // 3.3 Reevaluación del entorno tras la maniobra.
+        //     No se fuerza la ruta si el obstáculo persiste.
+        // --------------------------------------------------------------------
+        si distancia_obstaculo() < UMBRAL_OBSTACULO entonces
+            registrar("A: obstáculo persistente; se cancela la ruta");
+            activar_retorno_base();
+            finalizar_mision();
+        sino
+            registrar("A: evasión exitosa; se reanuda el avance");
+            avanzar(PASO_AVANCE);
+        fin_si
+
+    // ------------------------------------------------------------------------
+    // 3.4 Ruta libre: avance normal de la patrulla.
+    // ------------------------------------------------------------------------
+    sino
+        avanzar(PASO_AVANCE);
+    fin_si
+
+fin_mientras
+
+// ----------------------------------------------------------------------------
+// 4. Cierre ordenado
+//    Si el bucle terminó sin aterrizar, se garantiza el descenso y el desarme.
+// ----------------------------------------------------------------------------
+aterrizar_seguro();
+desarmar_motores();
+registrar("A: misión finalizada; motores desarmados");
