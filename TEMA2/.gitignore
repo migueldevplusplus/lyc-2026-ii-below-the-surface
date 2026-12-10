@@ -1,0 +1,11 @@
+﻿# Artefactos compilados (se regeneran con los scripts)
+bin/
+*.exe
+*.o
+*.obj
+target/
+
+# Resultados de mediciones (se generan al ejecutar)
+resultados/
+*.csv
+*.tmp

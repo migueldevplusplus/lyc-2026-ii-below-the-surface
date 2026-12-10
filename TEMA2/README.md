@@ -14,13 +14,27 @@
 
 ## Estructura de la Carpeta
 
-* `informe/informe_final.pdf`: Informe de investigación bajo normas APA.
-* `benchmark/`: Implementaciones y pruebas de rendimiento en R, Python, Rust y Mojo.
+* `benchmark/`: Implementaciones y pruebas de rendimiento (R, Python, Rust y Mojo).
+  * `rust/`: proyecto Cargo (`cargo run --release`).
+  * `mojo/`: `main.mojo`.
+  * `scripts/`: scripts de ejecución/medición (Windows/WSL).
+  * `analisis/`: análisis léxico y sintáctico (Rust y Mojo).
 * `dsl_drones/`: Especificación formal (`especificacion_dsl.md`) y escenarios operativos (`escenario_a.avior`, `escenario_b.avior`) del lenguaje AVIOR.
+* `informe/`: Informe de investigación bajo normas APA.
 
-## Ejecución del Benchmark (Actividad II)
+## Benchmark (Actividad II) — multiplicación de matrices 1000x1000 (bucles puros)
+
+Algoritmo común (Rust/Mojo):
+- Matrices planas *row-major* `N x N` (`N = 1000`), tipo `f64` / `Float64`.
+- Inicialización determinista (fuera de la región medida): `A[i] = (i % 100) / 10`, `B[i] = (i % 100) / 20`.
+- Multiplicación con triple bucle anidado `i-j-k` (bucles puros, sin BLAS/SIMD/hilos).
+- Se imprime `tiempo_ms` y `checksum` para validar la corrida.
+
+### Ejecución
 
 * **R:** `Rscript benchmark/r/main.R`
 * **Python:** `python3 benchmark/python/main.py`
 * **Rust:** `cd benchmark/rust && cargo run --release`
 * **Mojo:** `mojo run benchmark/mojo/main.mojo`
+
+> Los resultados/mediciones se generan al ejecutar en cada máquina (la carpeta `benchmark/resultados/` y `benchmark/bin/` están ignoradas por git).
