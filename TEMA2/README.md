@@ -7,7 +7,7 @@
 
 | Integrante | Actividad Asignada | Enlace de Defensa |
 | :--- | :--- | :--- |
-| Integrante 1 | Actividad II (Rust / Mojo) | [Pendiente] |
+| Samuel Prado | Actividad II (Rust / Mojo) | [Pendiente] |
 | Integrante 2 | Actividad I y II (Python / R) | [Pendiente] |
 | Miguel Mora | Actividad III: DSL AVIOR (`dsl_drones/`) | [Ver video en Google Drive](https://drive.google.com/file/d/1mhSxIWNh2q6JDd1UKwAcKGkw0IU3v7WZ/view?usp=sharing) |
 | Integrante 4 | Consolidación de Benchmark e Informe Final | [Pendiente] |
