@@ -26,7 +26,13 @@
 * `dsl_drones/`: Especificación formal (`especificacion_dsl.md`) y escenarios operativos (`escenario_a.avior`, `escenario_b.avior`) del lenguaje AVIOR.
 * `informe/`: Informe de investigación bajo normas APA.
 
+## Paradigmas (Actividad I)
+
+Matriz descriptiva de los 5 paradigmas y análisis de convergencia multiparadigma: [`paradigmas/matriz-paradigmas.md`](paradigmas/matriz-paradigmas.md).
+
 ## Benchmark (Actividad II) — multiplicación de matrices 1000x1000 (bucles puros)
+
+Análisis léxico y sintáctico: [`analisis-lexico-sintactico-rust-mojo.md`](benchmark/analisis/analisis-lexico-sintactico-rust-mojo.md) y [`analisis-lexico-sintactico-python-r.md`](benchmark/analisis/analisis-lexico-sintactico-python-r.md).
 
 Algoritmo común (Python, R, Rust y Mojo):
 - Matrices planas *row-major* `N x N` (`N = 1000`), tipo `f64` / `Float64`.
@@ -85,3 +91,7 @@ Versiones: Python 3.12.3, R 4.3.3, rustc 1.100.1, Mojo 1.2.0. Promedio de 5 ejec
 Detalle por corrida y rangos mínimo–máximo en `benchmark/mediciones/`.
 
 > Los resultados/mediciones se generan al ejecutar en cada máquina (la carpeta `benchmark/resultados/` y `benchmark/bin/` están ignoradas por git).
+
+## DSL AVIOR (Actividad III)
+
+Especificación formal del lenguaje AVIOR: [`dsl_drones/especificacion_dsl.md`](dsl_drones/especificacion_dsl.md). Escenarios operativos: [`escenario_a.avior`](dsl_drones/escenario_a.avior) y [`escenario_b.avior`](dsl_drones/escenario_b.avior).
