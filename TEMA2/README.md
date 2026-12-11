@@ -8,7 +8,7 @@
 | Integrante | Actividad Asignada | Enlace de Defensa |
 | :--- | :--- | :--- |
 | Samuel Prado | Actividad II (Rust / Mojo) | [Pendiente] |
-| Integrante 2 | Actividad I y II (Python / R) | [Pendiente] |
+| Josmer Azocar | Actividad I y II (Python / R) | [Pendiente] |
 | Miguel Mora | Actividad III: DSL AVIOR (`dsl_drones/`) | [Ver video en Google Drive](https://drive.google.com/file/d/1mhSxIWNh2q6JDd1UKwAcKGkw0IU3v7WZ/view?usp=sharing) |
 | Integrante 4 | Consolidación de Benchmark e Informe Final | [Pendiente] |
 
@@ -20,7 +20,7 @@
   * `rust/`: proyecto Cargo (`cargo run --release`).
   * `mojo/`: `main.mojo`.
   * `scripts/`: scripts de ejecución/medición (`run_benchmark.sh` para Linux con los 4 lenguajes; Windows/WSL).
-  * `analisis/`: análisis léxico y sintáctico (Rust y Mojo).
+  * `analisis/`: análisis léxico y sintáctico (Rust y Mojo; Python y R).
   * `mediciones/`: resultados finales del benchmark (`tabla_final.md` y `benchmark_final.csv` con las 20 corridas).
 * `dsl_drones/`: Especificación formal (`especificacion_dsl.md`) y escenarios operativos (`escenario_a.avior`, `escenario_b.avior`) del lenguaje AVIOR.
 * `informe/`: Informe de investigación bajo normas APA.
