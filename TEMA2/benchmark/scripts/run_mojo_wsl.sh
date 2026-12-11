@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # ----------------------------------------------------------------------------
 # Compila y mide el benchmark de Mojo dentro de WSL (Linux nativo).
 # Uso:
@@ -10,7 +10,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODULE_DIR="$(dirname "$SCRIPT_DIR")"
 MOJO_BIN="${MOJO_BIN:-mojo}"
-RUNS="${RUNS:-3}"
+RUNS="${RUNS:-5}"
 
 BIN_DIR="$MODULE_DIR/bin"
 RES_DIR="$MODULE_DIR/resultados"
@@ -18,7 +18,7 @@ EXE="$BIN_DIR/matmul_mojo"
 mkdir -p "$BIN_DIR" "$RES_DIR"
 
 echo "== Compilando Mojo (-O3, target CPU del host) =="
-"$MOJO_BIN" build -O3 "$MODULE_DIR/mojo/matmul.mojo" -o "$EXE"
+"$MOJO_BIN" build -O3 "$MODULE_DIR/mojo/main.mojo" -o "$EXE"
 
 CSV="$RES_DIR/mojo_wsl.csv"
 echo "lenguaje,entorno,run,tiempo_ms,pared_ms,memoria_mb,checksum" > "$CSV"

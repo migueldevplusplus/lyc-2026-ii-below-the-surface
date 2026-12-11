@@ -1,29 +1,28 @@
-# ----------------------------------------------------------------------------
+﻿# ----------------------------------------------------------------------------
 # Compila y mide el benchmark de Rust en Windows (nativo).
-# Uso (desde cualquier carpeta):
+# Uso (desde la carpeta benchmark/):
 #   powershell -ExecutionPolicy Bypass -File .\scripts\run_rust_windows.ps1
 # Requisitos:
-#   - rustc en el PATH (rustup)
+#   - cargo/rustc en el PATH (rustup)
 #   - un linker MinGW-w64 (gcc) accesible en el PATH
 # ----------------------------------------------------------------------------
 param(
-    [int]$Runs = 3,
-    [string]$Rustc = "$env:USERPROFILE\.cargo\bin\rustc.exe"
+    [int]$Runs = 5
 )
 
 $ErrorActionPreference = 'Stop'
 
 $moduleDir = Split-Path -Parent $PSScriptRoot
-$rustFile  = Join-Path $moduleDir 'rust\matmul.rs'
+$rustDir   = Join-Path $moduleDir 'rust'
 $binDir    = Join-Path $moduleDir 'bin'
 $resDir    = Join-Path $moduleDir 'resultados'
-$exe       = Join-Path $binDir 'matmul_rust.exe'
+$exe       = Join-Path $rustDir 'target\release\matmul_benchmark.exe'
 
 New-Item -ItemType Directory -Force -Path $binDir, $resDir | Out-Null
 
-Write-Host "== Compilando Rust (opt-level=3, target-cpu=native) =="
-& $Rustc $rustFile -C opt-level=3 -C target-cpu=native -o $exe
-if ($LASTEXITCODE -ne 0) { throw "Falló rustc" }
+Write-Host "== Compilando Rust (release, opt-level=3) =="
+& cargo build --release --manifest-path (Join-Path $rustDir 'Cargo.toml')
+if ($LASTEXITCODE -ne 0) { throw "Fallo cargo build" }
 
 $rows = @()
 for ($run = 1; $run -le $Runs; $run++) {

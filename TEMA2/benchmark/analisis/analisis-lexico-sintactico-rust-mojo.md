@@ -1,4 +1,4 @@
-# Análisis léxico y sintáctico: Rust vs. Mojo
+﻿# Análisis léxico y sintáctico: Rust vs. Mojo
 
 **Asignación II — Lenguajes y Compiladores (Tema 2)**
 **Integrante 1:** Rust + Mojo
@@ -9,8 +9,8 @@ en dos fases: **léxica** (cómo se parte el texto fuente en tokens) y **sintác
 (cómo se agrupan esos tokens en estructuras válidas: bucles, condicionales y
 funciones). Al final se contrastan ambos lenguajes con el código real del módulo:
 
-- `rust/matmul.rs`
-- `mojo/matmul.mojo`
+- `rust/src/main.rs`
+- `mojo/main.mojo`
 
 ---
 
@@ -278,7 +278,7 @@ Consecuencias para el análisis:
 | Constantes | `SCREAMING_SNAKE_CASE` | `SCREAMING_SNAKE_CASE` (convención) |
 | Case-sensitive | Sí | Sí |
 
-En el benchmark: `matmul`, `elapsed_ms`, `checksum` (Rust) y `matmul`, `elapsed_ms`,
+En el benchmark: `main`, `elapsed_ms`, `checksum` (Rust) y `main`, `elapsed_ms`,
 `checksum` (Mojo) siguen la misma convención, lo que permite comparar el código
 casi línea a línea.
 
@@ -589,7 +589,7 @@ dos construcciones:
 
 Multiplicación `C = A × B` con bucles puros, `i-j-k`, arreglos planos row-major.
 
-### Rust (`rust/matmul.rs`)
+### Rust (`rust/src/main.rs`)
 
 ```rust
 const N: usize = 1000;
@@ -626,7 +626,7 @@ Tokens destacados: `const`, `usize`, `::`, `fn`, `let`, `mut`, `vec!` (macro),
 `[]`, `;`, `..`, `as`, `:`, `f64`, `impl`-style method calls `t0.elapsed()`,
 `{}` en el formato de `println!`, `#[...]` ausente.
 
-### Mojo (`mojo/matmul.mojo`)
+### Mojo (`mojo/main.mojo`)
 
 ```mojo
 from std.time import perf_counter_ns
