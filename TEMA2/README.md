@@ -22,6 +22,7 @@
   * `scripts/`: scripts de ejecución/medición (`run_benchmark.sh` para Linux con los 4 lenguajes; Windows/WSL).
   * `analisis/`: análisis léxico y sintáctico (Rust y Mojo; Python y R).
   * `mediciones/`: resultados finales del benchmark (`tabla_final.md` y `benchmark_final.csv` con las 20 corridas).
+* `paradigmas/`: Actividad I — matriz descriptiva de los 5 paradigmas y análisis de convergencia multiparadigma (`matriz-paradigmas.md`).
 * `dsl_drones/`: Especificación formal (`especificacion_dsl.md`) y escenarios operativos (`escenario_a.avior`, `escenario_b.avior`) del lenguaje AVIOR.
 * `informe/`: Informe de investigación bajo normas APA.
 
