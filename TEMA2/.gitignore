@@ -9,3 +9,6 @@ target/
 resultados/
 *.csv
 *.tmp
+
+# Excepcion: mediciones finales del benchmark (se suben como evidencia)
+!benchmark/mediciones/*.csv
