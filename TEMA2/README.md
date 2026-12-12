@@ -5,15 +5,23 @@
 
 ## Defensas Individuales
 
+**Video completo de la defensa (todos los integrantes):** [Ver video en Google Drive](https://drive.google.com/file/d/1qa5mfSqUJqp7E8OsMI8cEpkfV_8jb0po/view?usp=sharing) (registrado en [`Link del video.txt`](Link%20del%20video.txt)).
+
 | Integrante | Actividad Asignada | Enlace de Defensa |
 | :--- | :--- | :--- |
-| Samuel Prado | Actividad II (Rust / Mojo) | [Pendiente] |
-| Josmer Azocar | Actividad I y II (Python / R) | [Pendiente] |
-| Miguel Mora | Actividad III: DSL AVIOR (`dsl_drones/`) | [Ver video en Google Drive](https://drive.google.com/file/d/1mhSxIWNh2q6JDd1UKwAcKGkw0IU3v7WZ/view?usp=sharing) |
-| Integrante 4 | Consolidación de Benchmark e Informe Final | [Pendiente] |
+| Samuel Prado | Actividad II (Rust / Mojo) | [Ver en video completo](https://drive.google.com/file/d/1qa5mfSqUJqp7E8OsMI8cEpkfV_8jb0po/view?usp=sharing) |
+| Josmer Azocar | Actividad I y II (Python / R) | [Ver en video completo](https://drive.google.com/file/d/1qa5mfSqUJqp7E8OsMI8cEpkfV_8jb0po/view?usp=sharing) |
+| Miguel Mora | Actividad III: DSL AVIOR (`dsl_drones/`) | [Video individual](https://drive.google.com/file/d/1mhSxIWNh2q6JDd1UKwAcKGkw0IU3v7WZ/view?usp=sharing) / [Video completo](https://drive.google.com/file/d/1qa5mfSqUJqp7E8OsMI8cEpkfV_8jb0po/view?usp=sharing) |
+| Josue Azocar | Consolidación de Benchmark e Informe Final | [Ver en video completo](https://drive.google.com/file/d/1qa5mfSqUJqp7E8OsMI8cEpkfV_8jb0po/view?usp=sharing) |
+
+## Informe de Investigación
+
+Informe final consolidado bajo normas APA (PDF): [`INFLYCTEMA2.pdf`](INFLYCTEMA2.pdf).
 
 ## Estructura de la Carpeta
 
+* `INFLYCTEMA2.pdf`: [Informe de investigación bajo normas APA](INFLYCTEMA2.pdf).
+* `Link del video.txt`: [Enlace al video completo de la defensa](Link%20del%20video.txt).
 * `benchmark/`: Implementaciones y pruebas de rendimiento (R, Python, Rust y Mojo).
   * `python/`: `main.py`.
   * `r/`: `main.R`.
@@ -24,7 +32,6 @@
   * `mediciones/`: resultados finales del benchmark (`tabla_final.md` y `benchmark_final.csv` con las 20 corridas).
 * `paradigmas/`: Actividad I — matriz descriptiva de los 5 paradigmas y análisis de convergencia multiparadigma (`matriz-paradigmas.md`).
 * `dsl_drones/`: Especificación formal (`especificacion_dsl.md`) y escenarios operativos (`escenario_a.avior`, `escenario_b.avior`) del lenguaje AVIOR.
-* `informe/`: Informe de investigación bajo normas APA.
 
 ## Paradigmas (Actividad I)
 
